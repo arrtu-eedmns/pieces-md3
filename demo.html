@@ -115,6 +115,25 @@
       gap: 4px;
     }
 
+    /* ── Buttons ── */
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(5, auto);
+      justify-content: start;
+      align-items: center;
+      gap: 12px 16px;
+    }
+    .btn-row-label {
+      font-size: .6875rem;
+      font-weight: 600;
+      opacity: .45;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      grid-column: 1 / -1;
+      margin-top: 8px;
+    }
+    .btn-row-label:first-child { margin-top: 0; }
+
     /* ── Typescale ── */
     .section-title {
       font-size: .6875rem; font-weight: 600;
@@ -228,12 +247,31 @@
 
   </div>
 
+  <!-- ── Buttons ── -->
+  <p class="section-title">Buttons</p>
+  <div class="btn-grid">
+    <span class="btn-row-label">default</span>
+    <md-filled-button>Filled</md-filled-button>
+    <md-tonal-button>Tonal</md-tonal-button>
+    <md-elevated-button>Elevated</md-elevated-button>
+    <md-outlined-button>Outlined</md-outlined-button>
+    <md-text-button>Text</md-text-button>
+
+    <span class="btn-row-label">disabled</span>
+    <md-filled-button disabled>Filled</md-filled-button>
+    <md-tonal-button disabled>Tonal</md-tonal-button>
+    <md-elevated-button disabled>Elevated</md-elevated-button>
+    <md-outlined-button disabled>Outlined</md-outlined-button>
+    <md-text-button disabled>Text</md-text-button>
+  </div>
+
   <!-- ── Typescale ── -->
   <p class="section-title">Typescale · Google Sans Flex</p>
   <div id="typescale"></div>
 
   <script type="module">
     import { setTheme } from './index.js';
+    import './src/components/button.js';
 
     const scales = [
       'display-large','display-medium','display-small',
