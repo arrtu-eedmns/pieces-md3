@@ -13,13 +13,8 @@
   <link rel="stylesheet" href="src/tokens/comp.css">
   <link rel="stylesheet" href="src/tokens/typescale.css">
 
-  <!-- Resolve @material/material-color-utilities no browser sem build step -->
   <script type="importmap">
-  {
-    "imports": {
-      "@material/material-color-utilities": "https://esm.sh/@material/material-color-utilities"
-    }
-  }
+  { "imports": { "@material/material-color-utilities": "https://esm.sh/@material/material-color-utilities" } }
   </script>
 
   <style>
@@ -29,153 +24,223 @@
       font-family: var(--md-ref-typeface-plain);
       background: var(--md-sys-color-surface);
       color: var(--md-sys-color-on-surface);
-      padding: 24px;
-      min-height: 100dvh;
+      padding: 32px;
     }
 
-    h1 { font-size: 1rem; font-weight: 500; margin-bottom: 20px; opacity: .6; }
+    /* ── Controls ── */
+    h1 { font-size: .875rem; font-weight: 500; opacity: .5; margin-bottom: 20px; }
 
-    /* controles */
     .controls {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      margin-bottom: 32px;
+      display: flex; gap: 12px; align-items: center; margin-bottom: 32px;
     }
     .controls input[type="color"] {
-      width: 44px; height: 44px;
-      border: none; border-radius: 50%;
+      width: 44px; height: 44px; border: none; border-radius: 50%;
       cursor: pointer; padding: 2px;
       background: var(--md-sys-color-surface-container);
     }
     .controls button {
-      padding: 8px 16px;
-      border-radius: 20px;
+      padding: 8px 16px; border-radius: 20px;
       border: 1px solid var(--md-sys-color-outline);
-      background: transparent;
-      color: var(--md-sys-color-on-surface);
-      cursor: pointer;
-      font-size: .875rem;
+      background: transparent; color: var(--md-sys-color-on-surface);
+      cursor: pointer; font-size: .875rem;
+      font-family: inherit;
     }
     .controls button:hover { background: var(--md-sys-color-surface-container); }
 
-    /* grade de swatches */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-      gap: 8px;
-    }
-
-    .swatch {
-      height: 72px;
-      border-radius: 12px;
+    /* ── Chip base ── */
+    .chip {
+      border-radius: 8px;
+      padding: 10px 14px;
+      min-height: 64px;
       display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 8px 10px;
-      font-size: .7rem;
+      align-items: flex-end;
+      font-size: .8125rem;
+      font-weight: 500;
       line-height: 1.3;
     }
-    .swatch-name { font-weight: 600; }
-    .swatch-var  { opacity: .7; word-break: break-all; }
 
-    /* seção tipografia */
-    .section-title {
-      font-size: .75rem;
-      font-weight: 500;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      opacity: .5;
-      margin: 40px 0 16px;
+    /* ── Color roles wrapper ── */
+    .roles { display: flex; flex-direction: column; gap: 4px; max-width: 1080px; }
+
+    /* ── Section 1: Accent — 4 cols × 4 rows ── */
+    .accent {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
     }
 
+    /* ── Section 2: Fixed — 6 cols, rows with span-2 ── */
+    .fixed {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+    }
+    .fixed .span2 { grid-column: span 2; }
+
+    /* ── Section 3: Surface + Inverse (3fr | 1fr) ── */
+    .surface-wrap {
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      gap: 4px;
+    }
+    .surface-left { display: flex; flex-direction: column; gap: 4px; }
+    .surface-right { display: flex; flex-direction: column; gap: 4px; }
+    .surface-right .chip:first-child { flex: 1; min-height: 100px; }
+
+    .surface-top {
+      display: grid;
+      grid-template-columns: 1fr 2fr 2fr;
+      gap: 4px;
+    }
+    .containers {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    /* ── Section 4: Bottom row (on-surface + scrim/shadow) ── */
+    .bottom-wrap {
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      gap: 4px;
+    }
+    .on-surface-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .scrim-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+
+    /* ── Typescale ── */
+    .section-title {
+      font-size: .6875rem; font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase;
+      opacity: .45; margin: 48px 0 16px;
+    }
     .type-row {
-      display: flex;
-      align-items: baseline;
-      gap: 24px;
-      padding: 12px 0;
+      display: flex; align-items: baseline; gap: 24px;
+      padding: 10px 0;
       border-bottom: 1px solid var(--md-sys-color-outline-variant);
     }
     .type-row:last-child { border-bottom: none; }
-
     .type-meta {
-      width: 180px;
-      flex-shrink: 0;
-      font-size: .6875rem;
-      opacity: .55;
-      line-height: 1.4;
+      width: 200px; flex-shrink: 0;
+      font-size: .6875rem; opacity: .5; line-height: 1.5;
     }
-    .type-meta strong { display: block; font-weight: 600; opacity: .9; font-size: .75rem; }
+    .type-meta strong {
+      display: block; font-weight: 600; opacity: 1;
+      font-size: .75rem; color: var(--md-sys-color-on-surface);
+    }
   </style>
 </head>
 <body>
 
-  <h1>pieces-md3 · sys color roles</h1>
+  <h1>pieces-md3 · color roles</h1>
 
   <div class="controls">
     <input type="color" id="seed" value="#6750A4" title="cor semente">
     <button id="toggle">☀ light</button>
   </div>
 
-  <div class="grid" id="grid"></div>
+  <div class="roles">
 
-  <p class="section-title">Typescale — Google Sans Flex</p>
+    <!-- ── 1. Accent ── -->
+    <div class="accent">
+      <div class="chip" style="background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary)">Primary</div>
+      <div class="chip" style="background:var(--md-sys-color-secondary);color:var(--md-sys-color-on-secondary)">Secondary</div>
+      <div class="chip" style="background:var(--md-sys-color-tertiary);color:var(--md-sys-color-on-tertiary)">Tertiary</div>
+      <div class="chip" style="background:var(--md-sys-color-error);color:var(--md-sys-color-on-error)">Error</div>
+
+      <div class="chip" style="background:var(--md-sys-color-on-primary);color:var(--md-sys-color-primary)">On Primary</div>
+      <div class="chip" style="background:var(--md-sys-color-on-secondary);color:var(--md-sys-color-secondary)">On Secondary</div>
+      <div class="chip" style="background:var(--md-sys-color-on-tertiary);color:var(--md-sys-color-tertiary)">On Tertiary</div>
+      <div class="chip" style="background:var(--md-sys-color-on-error);color:var(--md-sys-color-error)">On Error</div>
+
+      <div class="chip" style="background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container)">Primary Container</div>
+      <div class="chip" style="background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)">Secondary Container</div>
+      <div class="chip" style="background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container)">Tertiary Container</div>
+      <div class="chip" style="background:var(--md-sys-color-error-container);color:var(--md-sys-color-on-error-container)">Error Container</div>
+
+      <div class="chip" style="background:var(--md-sys-color-on-primary-container);color:var(--md-sys-color-primary-container)">On Primary Container</div>
+      <div class="chip" style="background:var(--md-sys-color-on-secondary-container);color:var(--md-sys-color-secondary-container)">On Secondary Container</div>
+      <div class="chip" style="background:var(--md-sys-color-on-tertiary-container);color:var(--md-sys-color-tertiary-container)">On Tertiary Container</div>
+      <div class="chip" style="background:var(--md-sys-color-on-error-container);color:var(--md-sys-color-error-container)">On Error Container</div>
+    </div>
+
+    <!-- ── 2. Fixed ── -->
+    <div class="fixed">
+      <div class="chip" style="background:var(--md-sys-color-primary-fixed);color:var(--md-sys-color-on-primary-fixed)">Primary Fixed</div>
+      <div class="chip" style="background:var(--md-sys-color-primary-fixed-dim);color:var(--md-sys-color-on-primary-fixed)">Primary Fixed Dim</div>
+      <div class="chip" style="background:var(--md-sys-color-secondary-fixed);color:var(--md-sys-color-on-secondary-fixed)">Secondary Fixed</div>
+      <div class="chip" style="background:var(--md-sys-color-secondary-fixed-dim);color:var(--md-sys-color-on-secondary-fixed)">Secondary Fixed Dim</div>
+      <div class="chip" style="background:var(--md-sys-color-tertiary-fixed);color:var(--md-sys-color-on-tertiary-fixed)">Tertiary Fixed</div>
+      <div class="chip" style="background:var(--md-sys-color-tertiary-fixed-dim);color:var(--md-sys-color-on-tertiary-fixed)">Tertiary Fixed Dim</div>
+
+      <div class="chip span2" style="background:var(--md-sys-color-on-primary-fixed);color:var(--md-sys-color-primary-fixed)">On Primary Fixed</div>
+      <div class="chip span2" style="background:var(--md-sys-color-on-secondary-fixed);color:var(--md-sys-color-secondary-fixed)">On Secondary Fixed</div>
+      <div class="chip span2" style="background:var(--md-sys-color-on-tertiary-fixed);color:var(--md-sys-color-tertiary-fixed)">On Tertiary Fixed</div>
+
+      <div class="chip span2" style="background:var(--md-sys-color-on-primary-fixed-variant);color:var(--md-sys-color-primary-fixed)">On Primary Fixed Variant</div>
+      <div class="chip span2" style="background:var(--md-sys-color-on-secondary-fixed-variant);color:var(--md-sys-color-secondary-fixed)">On Secondary Fixed Variant</div>
+      <div class="chip span2" style="background:var(--md-sys-color-on-tertiary-fixed-variant);color:var(--md-sys-color-tertiary-fixed)">On Tertiary Fixed Variant</div>
+    </div>
+
+    <!-- ── 3. Surface + Inverse ── -->
+    <div class="surface-wrap">
+      <div class="surface-left">
+        <div class="surface-top">
+          <div class="chip" style="background:var(--md-sys-color-surface-dim);color:var(--md-sys-color-on-surface)">Surface Dim</div>
+          <div class="chip" style="background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface)">Surface</div>
+          <div class="chip" style="background:var(--md-sys-color-surface-bright);color:var(--md-sys-color-on-surface)">Surface Bright</div>
+        </div>
+        <div class="containers">
+          <div class="chip" style="background:var(--md-sys-color-surface-container-lowest);color:var(--md-sys-color-on-surface)">Surface Container Lowest</div>
+          <div class="chip" style="background:var(--md-sys-color-surface-container-low);color:var(--md-sys-color-on-surface)">Surface Container Low</div>
+          <div class="chip" style="background:var(--md-sys-color-surface-container);color:var(--md-sys-color-on-surface)">Surface Container</div>
+          <div class="chip" style="background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface)">Surface Container High</div>
+          <div class="chip" style="background:var(--md-sys-color-surface-container-highest);color:var(--md-sys-color-on-surface)">Surface Container Highest</div>
+        </div>
+      </div>
+      <div class="surface-right">
+        <div class="chip" style="background:var(--md-sys-color-inverse-surface);color:var(--md-sys-color-inverse-on-surface)">Inverse Surface</div>
+        <div class="chip" style="background:var(--md-sys-color-inverse-on-surface);color:var(--md-sys-color-inverse-surface)">Inverse On Surface</div>
+        <div class="chip" style="background:var(--md-sys-color-inverse-primary);color:var(--md-sys-color-inverse-surface)">Inverse Primary</div>
+      </div>
+    </div>
+
+    <!-- ── 4. On Surface row + Scrim / Shadow ── -->
+    <div class="bottom-wrap">
+      <div class="on-surface-row">
+        <div class="chip" style="background:var(--md-sys-color-on-surface);color:var(--md-sys-color-surface)">On Surface</div>
+        <div class="chip" style="background:var(--md-sys-color-on-surface-variant);color:var(--md-sys-color-surface)">On Surface Variant</div>
+        <div class="chip" style="background:var(--md-sys-color-outline);color:var(--md-sys-color-surface)">Outline</div>
+        <div class="chip" style="background:var(--md-sys-color-outline-variant);color:var(--md-sys-color-on-surface)">Outline Variant</div>
+      </div>
+      <div class="scrim-row">
+        <div class="chip" style="background:var(--md-sys-color-scrim);color:oklch(95% 0 0)">Scrim</div>
+        <div class="chip" style="background:var(--md-sys-color-shadow);color:oklch(95% 0 0)">Shadow</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Typescale ── -->
+  <p class="section-title">Typescale · Google Sans Flex</p>
   <div id="typescale"></div>
 
   <script type="module">
     import { setTheme } from './index.js';
 
-    // roles sys que queremos mostrar, par [bg, fg]
-    const roles = [
-      ['primary',                   'on-primary'],
-      ['on-primary',                'primary'],
-      ['primary-container',         'on-primary-container'],
-      ['on-primary-container',      'primary-container'],
-      ['secondary',                 'on-secondary'],
-      ['secondary-container',       'on-secondary-container'],
-      ['tertiary',                  'on-tertiary'],
-      ['tertiary-container',        'on-tertiary-container'],
-      ['error',                     'on-error'],
-      ['error-container',           'on-error-container'],
-      ['surface-dim',               'on-surface'],
-      ['surface',                   'on-surface'],
-      ['surface-bright',            'on-surface'],
-      ['surface-container-lowest',  'on-surface'],
-      ['surface-container-low',     'on-surface'],
-      ['surface-container',         'on-surface'],
-      ['surface-container-high',    'on-surface'],
-      ['surface-container-highest', 'on-surface'],
-      ['on-surface',                'surface'],
-      ['on-surface-variant',        'surface'],
-      ['outline',                   'surface'],
-      ['outline-variant',           'on-surface'],
-      ['inverse-surface',           'inverse-on-surface'],
-      ['inverse-primary',           'inverse-surface'],
-      ['scrim',                     'surface'],
-    ];
-
-    function render() {
-      const grid = document.getElementById('grid');
-      grid.innerHTML = '';
-      for (const [bg, fg] of roles) {
-        const div = document.createElement('div');
-        div.className = 'swatch';
-        div.style.background = `var(--md-sys-color-${bg})`;
-        div.style.color       = `var(--md-sys-color-${fg})`;
-        div.innerHTML = `
-          <span class="swatch-name">${bg}</span>
-          <span class="swatch-var">--md-sys-color-${bg}</span>
-        `;
-        grid.appendChild(div);
-      }
-    }
-
     const scales = [
-      'display-large', 'display-medium', 'display-small',
-      'headline-large', 'headline-medium', 'headline-small',
-      'title-large', 'title-medium', 'title-small',
-      'body-large', 'body-medium', 'body-small',
-      'label-large', 'label-medium', 'label-small',
+      'display-large','display-medium','display-small',
+      'headline-large','headline-medium','headline-small',
+      'title-large','title-medium','title-small',
+      'body-large','body-medium','body-small',
+      'label-large','label-medium','label-small',
     ];
 
     function renderTypescale() {
@@ -190,28 +255,22 @@
             --md-sys-typescale-${scale}-*
           </div>
           <span style="
-            font-family: var(--md-sys-typescale-${scale}-font);
-            font-size: var(--md-sys-typescale-${scale}-size);
-            font-weight: var(--md-sys-typescale-${scale}-weight);
-            line-height: var(--md-sys-typescale-${scale}-line-height);
-            letter-spacing: var(--md-sys-typescale-${scale}-tracking);
-          ">The quick brown fox</span>
+            font-family:var(--md-sys-typescale-${scale}-font);
+            font-size:var(--md-sys-typescale-${scale}-size);
+            font-weight:var(--md-sys-typescale-${scale}-weight);
+            line-height:var(--md-sys-typescale-${scale}-line-height);
+            letter-spacing:var(--md-sys-typescale-${scale}-tracking);
+          ">The quick brown fox jumps</span>
         `;
         container.appendChild(row);
       }
     }
 
-    // inicializa com o seed padrão
     setTheme('#6750A4');
-    render();
     renderTypescale();
 
-    // troca de cor
-    document.getElementById('seed').addEventListener('input', (e) => {
-      setTheme(e.target.value);
-    });
+    document.getElementById('seed').addEventListener('input', e => setTheme(e.target.value));
 
-    // toggle dark/light
     const btn = document.getElementById('toggle');
     let dark = false;
     btn.addEventListener('click', () => {
