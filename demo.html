@@ -5,8 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>pieces-md3 — demo tokens</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+
   <link rel="stylesheet" href="src/tokens/sys.css">
   <link rel="stylesheet" href="src/tokens/comp.css">
+  <link rel="stylesheet" href="src/tokens/typescale.css">
 
   <!-- Resolve @material/material-color-utilities no browser sem build step -->
   <script type="importmap">
@@ -21,7 +26,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: system-ui, sans-serif;
+      font-family: var(--md-ref-typeface-plain);
       background: var(--md-sys-color-surface);
       color: var(--md-sys-color-on-surface);
       padding: 24px;
@@ -73,6 +78,34 @@
     }
     .swatch-name { font-weight: 600; }
     .swatch-var  { opacity: .7; word-break: break-all; }
+
+    /* seção tipografia */
+    .section-title {
+      font-size: .75rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      opacity: .5;
+      margin: 40px 0 16px;
+    }
+
+    .type-row {
+      display: flex;
+      align-items: baseline;
+      gap: 24px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    }
+    .type-row:last-child { border-bottom: none; }
+
+    .type-meta {
+      width: 180px;
+      flex-shrink: 0;
+      font-size: .6875rem;
+      opacity: .55;
+      line-height: 1.4;
+    }
+    .type-meta strong { display: block; font-weight: 600; opacity: .9; font-size: .75rem; }
   </style>
 </head>
 <body>
@@ -85,6 +118,9 @@
   </div>
 
   <div class="grid" id="grid"></div>
+
+  <p class="section-title">Typescale — Google Sans Flex</p>
+  <div id="typescale"></div>
 
   <script type="module">
     import { setTheme } from './index.js';
@@ -134,9 +170,41 @@
       }
     }
 
+    const scales = [
+      'display-large', 'display-medium', 'display-small',
+      'headline-large', 'headline-medium', 'headline-small',
+      'title-large', 'title-medium', 'title-small',
+      'body-large', 'body-medium', 'body-small',
+      'label-large', 'label-medium', 'label-small',
+    ];
+
+    function renderTypescale() {
+      const container = document.getElementById('typescale');
+      container.innerHTML = '';
+      for (const scale of scales) {
+        const row = document.createElement('div');
+        row.className = 'type-row';
+        row.innerHTML = `
+          <div class="type-meta">
+            <strong>${scale}</strong>
+            --md-sys-typescale-${scale}-*
+          </div>
+          <span style="
+            font-family: var(--md-sys-typescale-${scale}-font);
+            font-size: var(--md-sys-typescale-${scale}-size);
+            font-weight: var(--md-sys-typescale-${scale}-weight);
+            line-height: var(--md-sys-typescale-${scale}-line-height);
+            letter-spacing: var(--md-sys-typescale-${scale}-tracking);
+          ">The quick brown fox</span>
+        `;
+        container.appendChild(row);
+      }
+    }
+
     // inicializa com o seed padrão
     setTheme('#6750A4');
     render();
+    renderTypescale();
 
     // troca de cor
     document.getElementById('seed').addEventListener('input', (e) => {
