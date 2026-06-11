@@ -1,0 +1,13 @@
+{
+  "name": "pieces-md3",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Material Design 3 design tokens — colors and tokens, no components",
+  "main": "index.js",
+  "scripts": {
+    "build": "node src/generate.js"
+  },
+  "dependencies": {
+    "@material/material-color-utilities": "^0.3.0"
+  }
+}
